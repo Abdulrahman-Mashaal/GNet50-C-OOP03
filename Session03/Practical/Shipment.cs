@@ -138,6 +138,14 @@ namespace Session03.Practical
         // virtual -> child classes can override it to print their own details
         public virtual void PrintShipment()
         {
+            PrintBaseDetails();
+            Console.WriteLine($"Estimated Cost     : {EstimatedCost} EGP");
+        }
+
+        // Title + the fields shared by every shipment type.
+        // protected -> the child overrides reuse it instead of repeating these lines
+        protected void PrintBaseDetails()
+        {
             Console.WriteLine(ShipmentType);
             Console.WriteLine();
             Console.WriteLine($"Tracking Code      : {TrackingCode}");
@@ -145,13 +153,6 @@ namespace Session03.Practical
             Console.WriteLine($"Weight             : {Weight} KG");
             Console.WriteLine($"Delivery Fee       : {DeliveryFee} EGP");
             Console.WriteLine($"Destination        : {Destination.GetFullAddress()}");
-            PrintAdditionalDetails();   // extra lines of the child class (if any)
-            Console.WriteLine($"Estimated Cost     : {EstimatedCost} EGP");
-        }
-
-        // Child classes override this to print their own extra properties
-        protected virtual void PrintAdditionalDetails()
-        {
         }
 
         #endregion

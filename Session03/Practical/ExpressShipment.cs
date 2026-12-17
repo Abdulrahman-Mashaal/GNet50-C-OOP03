@@ -47,9 +47,12 @@ namespace Session03.Practical
 
         #region Methods
 
-        protected override void PrintAdditionalDetails()
+        // Base fields + Extra Fee
+        public override void PrintShipment()
         {
+            PrintBaseDetails();
             Console.WriteLine($"Extra Fee          : {ExtraFee} EGP");
+            Console.WriteLine($"Estimated Cost     : {EstimatedCost} EGP");
         }
 
         #endregion

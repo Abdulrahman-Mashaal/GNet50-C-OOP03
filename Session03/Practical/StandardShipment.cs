@@ -21,5 +21,15 @@ namespace Session03.Practical
         }
 
         #endregion
+
+        #region Methods
+
+        // No extra fields, so the base version already prints everything needed
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+        }
+
+        #endregion
     }
 }
