@@ -71,6 +71,17 @@ namespace Session03.Practical
             Console.WriteLine($"Estimated Cost     : {EstimatedCost} EGP");
         }
 
+        // virtual -> child classes can override it with their own report
+        public virtual void GenerateCustomsReport()
+        {
+            Console.WriteLine("Customs Report");
+            Console.WriteLine();
+            Console.WriteLine($"Tracking Code      : {TrackingCode}");
+            Console.WriteLine($"Description        : {Description}");
+            Console.WriteLine($"Destination Country: {DestinationCountry}");
+            Console.WriteLine($"Customs Fee        : {CustomsFee} EGP");
+        }
+
         #endregion
     }
 }
