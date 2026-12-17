@@ -23,3 +23,49 @@ The method implementation is determined at runtime based on the actual object ty
 **Key Difference:** Static Binding is resolved at compile time, whereas Dynamic Binding is resolved at runtime.
 
 ---
+
+## Q2. Sealed Classes and Methods
+
+### a) What is the purpose of the sealed keyword when applied to a class?
+
+The `sealed` keyword prevents a class from being inherited by other classes. It is used to restrict inheritance and prevent further extension of a class.
+
+Example:
+```csharp
+public sealed class Logger
+{
+    // Class members
+}
+```
+
+### b) What is the difference between a sealed class and a sealed method?
+
+- **Sealed Class:** Prevents other classes from inheriting from it.
+- **Sealed Method:** Prevents derived classes from further overriding an inherited method.
+
+A sealed method is declared using `sealed override` and must override a virtual or abstract method inherited from a base class.
+
+Example:
+```csharp
+public class Base
+{
+    public virtual void Display()
+    {
+        Console.WriteLine("Base");
+    }
+}
+
+public class Derived : Base
+{
+    public sealed override void Display()
+    {
+        Console.WriteLine("Derived");
+    }
+}
+```
+
+### c) Can a sealed method be overridden? Why?
+
+No, a sealed method cannot be overridden by further derived classes because the `sealed` keyword explicitly prevents any additional overriding in the inheritance chain.
+
+It ensures that the implementation provided by the class declaring the sealed override remains unchanged in its derived classes.
