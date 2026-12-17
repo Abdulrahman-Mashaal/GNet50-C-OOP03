@@ -36,6 +36,10 @@ namespace Session03.Practical
             }
         }
 
+        // Aggregation: the center only refers to a driver that was created outside it.
+        // null -> no driver assigned yet
+        public Driver? Driver { get; set; }
+
         #endregion
 
         #region Indexers

@@ -85,7 +85,9 @@ namespace Session03.Practical
             }
         }
 
-        // Public read/write
+        // Composition: every shipment owns exactly one DeliveryAddress.
+        // DeliveryAddress is a struct, so its value is stored inside the shipment itself:
+        // it is never shared with another shipment and it is destroyed with its shipment
         public DeliveryAddress Destination
         {
             get { return _destination; }
